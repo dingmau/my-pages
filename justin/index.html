@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Justin · 个人主页</title>
+<meta name="description" content="Justin 的个人主页：14 周岁，正在学习编程和法律，喜欢足球，未来想成为一名律师。">
+<style>
+/* ==================== 样式 ==================== */
+:root{
+  --bg:#f6f8fc; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+  --line:#e6ebf2; --blue:#2563eb; --blue-soft:#eaf1ff;
+  --red:#da291c; --red-soft:#fff0ee; --green:#0f9d79; --green-soft:#e7f7f2;
+  --shadow:0 10px 30px rgba(30,58,138,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* 顶栏 */
+header{
+  position:sticky;top:0;z-index:10;background:rgba(246,248,252,.88);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--text);text-decoration:none}
+.logo-mark{
+  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#3b82f6,#60a5fa);color:#fff;font-size:16px;
+}
+.nav-links{display:flex;gap:22px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+
+/* 英雄区 */
+.hero{
+  background:linear-gradient(135deg,#eef4ff 0%,#e9f7f5 55%,#fff4ef 100%);
+  border-bottom:1px solid var(--line);overflow:hidden;
+}
+.hero-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:40px;
+  padding:72px 0 80px;
+}
+.hero-text{max-width:560px}
+.hello{display:inline-block;padding:5px 14px;border-radius:99px;background:#fff;
+  color:var(--blue);font-size:13px;font-weight:700;box-shadow:var(--shadow);margin-bottom:18px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.3;letter-spacing:-1px;margin-bottom:16px}
+.hero h1 .name{color:var(--blue)}
+.intro{font-size:17px;color:#475569;margin-bottom:22px}
+.slogan{
+  display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:14px;
+  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
+  font-size:15px;font-weight:700;color:#0f4c81;
+}
+.slogan::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);
+  box-shadow:0 0 0 5px var(--blue-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.75);
+  border:1px solid var(--line);font-size:13px;color:#475569}
+
+/* 头像 */
+.avatar-wrap{position:relative;flex-shrink:0;width:230px;height:230px;display:grid;place-items:center}
+.avatar-ring{position:absolute;inset:0;border-radius:50%;border:2px dashed #b9cdf5;animation:spin 28s linear infinite}
+.avatar{
+  width:170px;height:170px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#60a5fa,#2563eb);color:#fff;
+  font-size:72px;font-weight:800;box-shadow:0 18px 45px rgba(37,99,235,.3);
+}
+.avatar-caption{position:absolute;bottom:-6px;right:0;background:#fff;padding:6px 14px;
+  border-radius:99px;font-size:12px;color:var(--muted);box-shadow:var(--shadow)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 区块通用 */
+section{padding:64px 0}
+.sec-head{margin-bottom:26px}
+.sec-head .tag{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--blue);text-transform:uppercase}
+.sec-head h2{font-size:26px;margin-top:4px}
+.sec-head p{color:var(--muted);font-size:14px;margin-top:4px}
+.grid{display:grid;gap:18px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;
+  box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(30,58,138,.11)}
+.icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px}
+.icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon.blue{background:var(--blue-soft);color:var(--blue)}
+.icon.green{background:var(--green-soft);color:var(--green)}
+.icon.red{background:var(--red-soft);color:var(--red)}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px}
+.card .mini{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;color:var(--blue)}
+
+/* 目标卡 */
+.goal{
+  display:flex;align-items:center;gap:24px;background:linear-gradient(120deg,#1e3a8a,#2563eb);
+  color:#fff;border-radius:22px;padding:34px;box-shadow:0 18px 40px rgba(37,99,235,.22);
+}
+.goal .icon{background:rgba(255,255,255,.16);color:#fff;flex-shrink:0;width:56px;height:56px}
+.goal h3{font-size:22px;margin-bottom:6px}
+.goal p{color:rgba(255,255,255,.82);font-size:14px}
+
+/* 联系区 */
+.contact{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:36px;text-align:center;box-shadow:var(--shadow);
+}
+.contact h3{font-size:21px;margin-bottom:8px}
+.contact p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.mail-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.mail-btn,.copy-btn{
+  display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:12px;
+  font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;border:none;
+  font-family:inherit;transition:transform .2s,opacity .2s;
+}
+.mail-btn{background:var(--blue);color:#fff}
+.copy-btn{background:var(--blue-soft);color:var(--blue)}
+.mail-btn:hover,.copy-btn:hover{transform:translateY(-2px)}
+.mail-btn svg,.copy-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+footer{border-top:1px solid var(--line);padding:26px 0 34px;text-align:center;color:var(--muted);font-size:13px}
+footer .slogan-text{color:var(--blue);font-weight:700}
+
+/* 进入动画 */
+.fade{animation:fadeUp .6s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* 手机适配 */
+@media(max-width:760px){
+  .nav-links{display:none}
+  .hero-inner{flex-direction:column;align-items:flex-start;padding:52px 0 60px;gap:30px}
+  .avatar-wrap{width:180px;height:180px;align-self:center}
+  .avatar{width:140px;height:140px;font-size:58px}
+  section{padding:46px 0}
+  .grid.two,.grid.three{grid-template-columns:1fr}
+  .card{padding:22px}
+  .goal{flex-direction:column;align-items:flex-start;padding:26px;gap:16px}
+  .contact{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<!--
+  ============================================================
+  修改个人信息：只需要改下面 <script> 里的 PROFILE 配置，
+  页面上的文字和邮箱链接会自动更新。
+  ============================================================
+-->
+<script>
+  const PROFILE = {
+    name: "Justin",
+    age: "14 周岁",
+    intro: "大家好，我是 Justin，目前 14 周岁。",
+    slogan: "期待在未来的每一天一起进步",
+    learning: [
+      { title: "编程", desc: "正在学习编程，喜欢用代码把想法变成真正可以运行的东西。" },
+      { title: "法律", desc: "同时也在学习法律，对规则与公平正义充满好奇。" }
+    ],
+    hobbies: [
+      { title: "踢足球", desc: "喜欢踢足球，奔跑和配合让我感到快乐。" },
+      { title: "看球赛", desc: "喜欢看球赛，享受比赛带来的激情与精彩瞬间。" }
+    ],
+    team: "曼联",
+    teamDesc: "最喜欢的球队是曼联，喜欢它永不放弃的精神。",
+    dream: "未来想成为一名律师",
+    dreamDesc: "希望把对法律的热爱变成职业，用专业能力帮助更多的人。",
+    email: "3551226753@qq.com"
+  };
+</script>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark" data-bind="initial">J</span><span data-bind="name">Justin</span> 的个人主页</a>
+    <ul class="nav-links">
+      <li><a href="#about">关于我</a></li>
+      <li><a href="#life">兴趣与热爱</a></li>
+      <li><a href="#dream">未来目标</a></li>
+      <li><a href="#contact">联系我</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text fade">
+        <span class="hello">A little about me</span>
+        <h1>大家好，我是 <span class="name" data-bind="name">Justin</span><br>目前 <span data-bind="age">14 周岁</span>。</h1>
+        <p class="intro" data-bind="intro">大家好，我是 Justin，目前 14 周岁。</p>
+        <div class="slogan" data-bind="slogan">期待在未来的每一天一起进步</div>
+        <div class="chips">
+          <span class="chip">年龄 · <span data-bind="age">14 周岁</span></span>
+          <span class="chip">正在学习 · 编程 &amp; 法律</span>
+          <span class="chip">支持 · <span data-bind="team">曼联</span></span>
+        </div>
+      </div>
+      <div class="avatar-wrap fade">
+        <div class="avatar-ring"></div>
+        <div class="avatar" data-bind="initial">J</div>
+        <div class="avatar-caption">Nice to meet you!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="about">
+      <div class="sec-head fade">
+        <span class="tag">About me</span>
+        <h2>关于我</h2>
+        <p>保持好奇，认真对待每一件正在做的事。</p>
+      </div>
+      <div class="grid two">
+        <article class="card fade">
+          <div class="icon blue">
+            <svg viewBox="0 0 24 24"><polyline points="8 6 2 12 8 18"/><line x1="14" y1="6" x2="22" y2="6"/><line x1="14" y1="12" x2="22" y2="12"/><line x1="14" y1="18" x2="22" y2="18"/></svg>
+          </div>
+          <h3 data-bind="learning0title">编程</h3>
+          <p data-bind="learning0desc">正在学习编程，喜欢用代码把想法变成真正可以运行的东西。</p>
+          <span class="mini">学习中 →</span>
+        </article>
+        <article class="card fade">
+          <div class="icon green">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M4 7l-2 6h4L4 7zM20 7l-2 6h4l-2-6zM7 21h10"/></svg>
+          </div>
+          <h3 data-bind="learning1title">法律</h3>
+          <p data-bind="learning1desc">同时也在学习法律，对规则与公平正义充满好奇。</p>
+          <span class="mini">学习中 →</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="life">
+      <div class="sec-head fade">
+        <span class="tag">Life &amp; passion</span>
+        <h2>兴趣与热爱</h2>
+        <p>绿茵场上的快乐，也是我了解自己的方式。</p>
+      </div>
+      <div class="grid three">
+        <article class="card fade">
+          <div class="icon green">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l3.5 2.5-1.3 4.1H9.8L8.5 9.5 12 7zM12 3v4M4.5 9l3.5 2M19.5 9 16 11M7 21l2.8-7.4M17 21l-2.8-7.4"/></svg>
+          </div>
+          <h3 data-bind="hobbies0title">踢足球</h3>
+          <p data-bind="hobbies0desc">喜欢踢足球，奔跑和配合让我感到快乐。</p>
+        </article>
+        <article class="card fade">
+          <div class="icon blue">
+            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 5v14M16 5v14M2 12h20"/></svg>
+          </div>
+          <h3 data-bind="hobbies1title">看球赛</h3>
+          <p data-bind="hobbies1desc">喜欢看球赛，享受比赛带来的激情与精彩瞬间。</p>
+        </article>
+        <article class="card fade">
+          <div class="icon red">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 11c0 5.4-8 10-8 10z"/></svg>
+          </div>
+          <h3 data-bind="team">曼联</h3>
+          <p data-bind="teamDesc">最喜欢的球队是曼联，喜欢它永不放弃的精神。</p>
+          <span class="mini">My team</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="dream">
+      <div class="sec-head fade">
+        <span class="tag">Future goal</span>
+        <h2>未来目标</h2>
+        <p>有方向的人，走每一步都会更坚定。</p>
+      </div>
+      <div class="goal fade">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M4 7 2 13h4L4 7zM20 7l-2 6h4l-2-6zM7 21h10"/></svg>
+        </div>
+        <div>
+          <h3 data-bind="dream">未来想成为一名律师</h3>
+          <p data-bind="dreamDesc">希望把对法律的热爱变成职业，用专业能力帮助更多的人。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact fade">
+        <div class="sec-head" style="text-align:center">
+          <span class="tag">Get in touch</span>
+          <h2>联系我</h2>
+          <p>欢迎交流编程、法律，或者聊聊足球。</p>
+        </div>
+        <div class="mail-row">
+          <a class="mail-btn" id="mailLink" href="mailto:3551226753@qq.com">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2 6 12 13 22 6"/></svg>
+            <span data-bind="email">3551226753@qq.com</span>
+          </a>
+          <button class="copy-btn" id="copyBtn" type="button">
+            <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+            <span>复制邮箱</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> <span data-bind="name">Justin</span> · <span class="slogan-text" data-bind="slogan">期待在未来的每一天一起进步</span></div>
+</footer>
+
+<script>
+  // 把 PROFILE 配置应用到页面（一般不需要改下面这段代码）
+  function getProfileValue(key) {
+    if (Object.prototype.hasOwnProperty.call(PROFILE, key)) return PROFILE[key];
+    // 支持 learning0title 这类数组字段写法
+    var m = key.match(/^([A-Za-z]+)(\d+)(title|desc)$/);
+    if (m) {
+      var arr = PROFILE[m[1]];
+      return arr && arr[Number(m[2])] ? arr[Number(m[2])][m[3]] : undefined;
+    }
+    return undefined;
+  }
+  document.querySelectorAll("[data-bind]").forEach(function (node) {
+    var value = getProfileValue(node.getAttribute("data-bind"));
+    if (value !== undefined) node.textContent = value;
+  });
+  document.getElementById("mailLink").href = "mailto:" + PROFILE.email;
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var btn = this;
+    var label = btn.querySelector("span");
+    var done = function () {
+      label.textContent = "已复制";
+      setTimeout(function () { label.textContent = "复制邮箱"; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PROFILE.email).then(done, done);
+    } else {
+      var input = document.createElement("textarea");
+      input.value = PROFILE.email;
+      document.body.appendChild(input);
+      input.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(input);
+      done();
+    }
+  });
+</script>
+</body>
+</html>
