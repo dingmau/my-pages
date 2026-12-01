@@ -1,105 +1,142 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hello, GitHub Pages! 🚀</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-    color: #eaf6ff;
-    overflow: hidden;
-  }
-
-  .stars {
-    position: fixed; inset: 0;
-    background-image:
-      radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,.8), transparent),
-      radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,.6), transparent),
-      radial-gradient(2px 2px at 60% 20%, rgba(255,255,255,.7), transparent),
-      radial-gradient(1px 1px at 80% 50%, rgba(255,255,255,.5), transparent),
-      radial-gradient(1.5px 1.5px at 10% 80%, rgba(255,255,255,.6), transparent),
-      radial-gradient(1px 1px at 90% 85%, rgba(255,255,255,.5), transparent);
-    animation: twinkle 4s ease-in-out infinite alternate;
-  }
-  @keyframes twinkle { from { opacity: .5; } to { opacity: 1; } }
-
-  .card {
-    position: relative;
-    text-align: center;
-    padding: 60px 48px;
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-    max-width: 560px;
-    margin: 24px;
-    animation: rise .8s ease both;
-  }
-  @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-
-  .rocket { font-size: 64px; display: inline-block; animation: float 3s ease-in-out infinite; }
-  @keyframes float { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-14px) rotate(6deg); } }
-
-  h1 {
-    font-size: 34px;
-    margin: 18px 0 12px;
-    background: linear-gradient(90deg, #7ee8fa, #eec0c6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  p.sub { font-size: 16px; line-height: 1.8; color: rgba(234, 246, 255, 0.85); }
-
-  .badge {
-    display: inline-block;
-    margin-top: 24px;
-    padding: 10px 22px;
-    border-radius: 999px;
-    font-size: 14px;
-    letter-spacing: .5px;
-    background: linear-gradient(90deg, #2ea043, #238636);
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(46, 160, 67, .4);
-  }
-
-  .meta {
-    margin-top: 26px;
-    font-size: 13px;
-    color: rgba(234, 246, 255, 0.55);
-  }
-
-  a { color: #7ee8fa; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0b1020">
+  <title>霓虹俄罗斯方块 · Neon Tetris</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="stars"></div>
-  <div class="card">
-    <span class="rocket">🚀</span>
-    <h1>Hello, GitHub Pages!</h1>
-    <p class="sub">
-      这是我的第一个 GitHub Pages 页面。<br>
-      由 Git + GitHub CLI 从本地推送到云端，正在线运行。
-    </p>
-    <span class="badge">✅ 部署成功 · Live</span>
-    <div class="meta">
-      Deployed with <a href="https://cli.github.com" target="_blank">GitHub CLI</a> ·
-      <span id="date"></span>
-    </div>
+  <div class="glow-bg"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">◼</div>
+        <div>
+          <h1>霓虹俄罗斯方块</h1>
+          <p>NEON TETRIS · 经典永不落幕</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="pauseBtn" class="btn btn-ghost" type="button" aria-label="暂停游戏">⏸ 暂停</button>
+        <button id="restartBtn" class="btn btn-ghost" type="button" aria-label="重新开始">↺ 重开</button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <!-- 左侧数据面板 -->
+      <section class="panel stats-panel" aria-label="游戏数据">
+        <div class="stat">
+          <span class="stat-label">分数 SCORE</span>
+          <strong id="score" class="stat-value">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">最高 BEST</span>
+          <strong id="best" class="stat-value small">0</strong>
+        </div>
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-label">消行 LINES</span>
+            <strong id="lines" class="stat-value small">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">等级 LEVEL</span>
+            <strong id="level" class="stat-value small">1</strong>
+          </div>
+        </div>
+        <div class="speed-wrap">
+          <span class="stat-label">下落速度</span>
+          <div class="speed-bar"><div id="speedFill"></div></div>
+        </div>
+      </section>
+
+      <!-- 中央棋盘 -->
+      <section class="board-area">
+        <div class="board-frame">
+          <canvas id="board" width="300" height="600" aria-label="游戏棋盘"></canvas>
+          <div id="scorePop" class="score-pop" aria-live="polite"></div>
+
+          <div id="startOverlay" class="overlay">
+            <div class="overlay-card">
+              <div class="overlay-icon">▶</div>
+              <h2>准备好挑战了吗？</h2>
+              <p>方向键控制 · 空格瞬间落地</p>
+              <button id="startBtn" class="btn btn-primary" type="button">开始游戏</button>
+            </div>
+          </div>
+
+          <div id="pauseOverlay" class="overlay hidden">
+            <div class="overlay-card">
+              <div class="overlay-icon">⏸</div>
+              <h2>游戏已暂停</h2>
+              <p>按 P 或点击按钮继续</p>
+              <button id="resumeBtn" class="btn btn-primary" type="button">继续游戏</button>
+            </div>
+          </div>
+
+          <div id="overOverlay" class="overlay hidden">
+            <div class="overlay-card">
+              <div class="overlay-icon">💀</div>
+              <h2>游戏结束</h2>
+              <p>本局得分 <strong id="finalScore">0</strong></p>
+              <button id="againBtn" class="btn btn-primary" type="button">再来一局</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧预览与说明 -->
+      <aside class="side-stack">
+        <section class="panel preview-panel">
+          <div class="preview-block">
+            <span class="stat-label">下一个 NEXT</span>
+            <canvas id="next" width="96" height="96" aria-label="下一个方块"></canvas>
+          </div>
+          <div class="preview-block">
+            <span class="stat-label">暂存 HOLD <em>(C)</em></span>
+            <canvas id="hold" width="96" height="96" aria-label="暂存方块"></canvas>
+          </div>
+        </section>
+
+        <section class="panel keys-panel">
+          <h2 class="panel-title">⌨️ 键盘操作</h2>
+          <ul class="key-list">
+            <li><span><kbd>←</kbd> <kbd>→</kbd></span> 左右移动</li>
+            <li><span><kbd>↓</kbd></span> 加速下落</li>
+            <li><span><kbd>↑</kbd> / <kbd>X</kbd></span> 顺时针旋转</li>
+            <li><span><kbd>Z</kbd></span> 逆时针旋转</li>
+            <li><span><kbd class="wide">Space</kbd></span> 瞬间落地</li>
+            <li><span><kbd>C</kbd></span> 暂存方块</li>
+            <li><span><kbd>P</kbd> / <kbd>Esc</kbd></span> 暂停 / 继续</li>
+            <li><span><kbd>R</kbd></span> 重新开始</li>
+          </ul>
+          <div class="scoring-note">
+            消行得分：1行 100 · 2行 300 · 3行 500 · 4行 800（×等级）<br>
+            每消 10 行升一级，下落更快！
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- 手机触屏控制 -->
+    <section class="touch-controls" aria-label="触屏操作">
+      <div class="touch-group">
+        <button class="tbtn" data-action="left" aria-label="左移">◀</button>
+        <button class="tbtn" data-action="right" aria-label="右移">▶</button>
+        <button class="tbtn" data-action="down" aria-label="加速下落">▼</button>
+      </div>
+      <div class="touch-group">
+        <button class="tbtn" data-action="rotate" aria-label="旋转">⟳</button>
+        <button class="tbtn" data-action="hold" aria-label="暂存">H</button>
+        <button class="tbtn tbtn-accent" data-action="drop" aria-label="瞬间落地">⤓</button>
+      </div>
+    </section>
+
+    <footer>用 ♥ 与 Canvas 制作 · 零依赖 · 离线也能玩</footer>
   </div>
-  <script>
-    document.getElementById('date').textContent =
-      '部署日期：' + new Date().toLocaleDateString('zh-CN');
-  </script>
+
+  <script src="game.js"></script>
 </body>
 </html>
